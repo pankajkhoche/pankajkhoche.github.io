@@ -203,8 +203,8 @@
     display:flex; align-items:center; gap:8px; padding:12px 16px;
     border-bottom:1px solid var(--line); background:var(--bg-raised-2);
   }
-  .terminal-bar span{ width:10px; height:10px; border-radius:50%; background:var(--line-strong); }
-  .terminal-bar .path{ margin-left:8px; font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); }
+  .terminal-bar span:not(.path){ width:10px; height:10px; border-radius:50%; background:var(--line-strong); }
+  .terminal-bar .path{ margin-left:8px; white-space:nowrap; font-family:var(--font-mono); font-size:12px; color:var(--ink-faint); }
   .terminal-body{ padding:26px 26px 30px; font-family:var(--font-mono); font-size:14.5px; min-height:168px; }
   .terminal-body .prompt{ color:var(--green); }
   .terminal-body .cmd{ color:var(--ink); }
@@ -504,6 +504,29 @@
 
         <div class="repo-item reveal">
           <div class="repo-top">
+            <a class="repo-name" href="https://github.com/pankajkhoche/tinygpt" target="_blank" rel="noopener">tinygpt</a>
+            <div class="repo-links">
+              <a href="https://pankajkhoche.github.io/tinygpt/" target="_blank" rel="noopener">↗ live demo</a>
+              <a href="https://github.com/pankajkhoche/tinygpt" target="_blank" rel="noopener">↗ code</a>
+            </div>
+          </div>
+          <p class="repo-desc">A character-level GPT (decoder-only Transformer) built from scratch in PyTorch and trained on Tiny Shakespeare. Self-attention, multi-head attention, residuals, LayerNorm and dropout, packaged as a clean training setup. The live demo runs the trained model in the browser and shows next-character probabilities and attention weights as it writes.</p>
+          <div class="repo-tags"><span><i class="lang-dot" style="background:#5fa8d3"></i>Python</span><span>PyTorch</span><span>Transformers</span><span>Deep learning</span></div>
+        </div>
+
+        <div class="repo-item reveal">
+          <div class="repo-top">
+            <a class="repo-name" href="https://github.com/pankajkhoche/ai-document-assistant" target="_blank" rel="noopener">ai-document-assistant</a>
+            <div class="repo-links">
+              <a href="https://github.com/pankajkhoche/ai-document-assistant" target="_blank" rel="noopener">↗ code</a>
+            </div>
+          </div>
+          <p class="repo-desc">A RAG-powered document Q&amp;A API. Upload PDF, TXT or DOCX files and ask questions in plain language; documents are chunked, embedded and indexed in FAISS, and answers are grounded in the retrieved passages with citations. Dockerized, with pytest coverage and a minimal web UI.</p>
+          <div class="repo-tags"><span><i class="lang-dot" style="background:#5fa8d3"></i>Python</span><span>FastAPI</span><span>FAISS</span><span>RAG</span><span>Docker</span></div>
+        </div>
+
+        <div class="repo-item reveal">
+          <div class="repo-top">
             <a class="repo-name" href="https://github.com/pankajkhoche/Machine-Recipe-Management-System" target="_blank" rel="noopener">Machine-Recipe-Management-System</a>
             <div class="repo-links">
               <a href="https://github.com/pankajkhoche/Machine-Recipe-Management-System" target="_blank" rel="noopener">↗ code</a>
@@ -518,11 +541,6 @@
       <p class="more-note">More repositories, including early experiments, at <a href="https://github.com/pankajkhoche" target="_blank" rel="noopener">github.com/pankajkhoche →</a></p>
 
       <div class="other-projects" id="otherProjects">
-        <div class="other-card reveal">
-          <h4>AI Document Assistant (RAG Pipeline)</h4>
-          <p>An LLM-powered document Q&amp;A system with a retrieval-augmented generation pipeline, returning context-aware answers over uploaded documents.</p>
-          <span class="tag">FastAPI · LangChain · RAG</span>
-        </div>
         <div class="other-card reveal">
           <h4>Merchant Onboarding Automation</h4>
           <p>An LLM-driven document-processing pipeline achieving 98–99% extraction accuracy on regulatory documents, cutting manual verification effort by 40%.</p>
@@ -560,7 +578,7 @@
         <div class="skill-group reveal">
           <h4>ai / llm</h4>
           <div class="chip-row">
-            <span class="chip">LangChain</span><span class="chip">RAG pipelines</span><span class="chip">LLM integration</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+            <span class="chip">LangChain</span><span class="chip">PyTorch</span><span class="chip">Transformers</span><span class="chip">RAG pipelines</span><span class="chip">FAISS</span><span class="chip">LLM integration</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
           </div>
         </div>
         <div class="skill-group reveal">
@@ -588,7 +606,7 @@
           <ul class="cert-list">
             <li>Microsoft Certified: Azure Fundamentals (AZ-900)</li>
             <li>Python Development Certification — Infosys Springboard</li>
-            <li>BITE AI Engineer Master Program — completed, certification in process</li>
+            <li>BITE AI Engineer Master Program</li>
           </ul>
         </div>
       </div>
@@ -644,7 +662,7 @@
   var terminalBody = document.getElementById('terminalBody');
   var lines = [
     {type:'cmd', text: 'whoami'},
-    {type:'out', text: 'Pankaj Dattatray Khoche — Python backend developer & AI/LLM engineer'},
+    {type:'out', text: 'Pankaj Dattatray Khoche, Python backend developer & AI/LLM engineer'},
     {type:'cmd', text: 'cat status.log'},
     {type:'out', text: 'Building backend systems, REST APIs and LLM pipelines at Balkrishna Industries (BKT). Previously full-stack at SBS Mindscript. B.Tech in Electronics & Telecommunication, turned toward software.'},
     {type:'cmd', text: 'curl -s api.github.com/users/pankajkhoche'},
@@ -657,9 +675,9 @@
       if(i >= lines.length) return;
       var line = lines[i];
       var row = document.createElement('div');
-      if(line.type === 'out'){ row.className = 'out'; row.style.marginTop = '16px'; terminalBody.appendChild(row); typeText(row, line.text, function(){ i++; setTimeout(next, 260); }); }
+      if(line.type === 'out'){ row.className = 'out'; row.style.marginTop = '4px'; terminalBody.appendChild(row); typeText(row, line.text, function(){ i++; setTimeout(next, 260); }); }
       else if(line.type === 'json'){
-        row.className = 'out';
+        row.className = 'out'; row.style.marginTop = '4px';
         row.innerHTML = '{ "public_repos": <span id="ghRepos">5</span>, "followers": <span id="ghFollowers">—</span> }';
         terminalBody.appendChild(row);
         fetchGithubStats();
@@ -705,8 +723,8 @@
   if(reduceMotion){
     lines.forEach(function(line){
       var row = document.createElement('div');
-      if(line.type === 'out'){ row.className = 'out'; row.style.marginTop = '16px'; row.textContent = line.text; }
-      else if(line.type === 'json'){ row.className = 'out'; row.style.marginTop = '16px'; row.innerHTML = '{ "public_repos": <span id="ghRepos">5</span>, "followers": <span id="ghFollowers">—</span> }'; }
+      if(line.type === 'out'){ row.className = 'out'; row.style.marginTop = '4px'; row.textContent = line.text; }
+      else if(line.type === 'json'){ row.className = 'out'; row.style.marginTop = '4px'; row.innerHTML = '{ "public_repos": <span id="ghRepos">5</span>, "followers": <span id="ghFollowers">—</span> }'; }
       else { row.style.marginTop = '16px'; row.innerHTML = '<span class="prompt">$</span> <span class="cmd">' + line.text + '</span>'; }
       terminalBody.appendChild(row);
     });
